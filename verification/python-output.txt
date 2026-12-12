@@ -1,0 +1,3 @@
+PASS: 6144 domain/halting cases, including 1885 retractions.
+PASS: 46656 histories: 27216 copies, 11664 incompatible, 7776 undefined.
+PASS: 13824 finite-prefix recovery checks; length zero included.

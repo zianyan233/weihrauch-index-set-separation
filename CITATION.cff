@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this note if you use its results, proofs, or verification code."
+type: software
+title: "Graphs versus Indices of One-One Reductions"
+authors:
+  - family-names: "Wang"
+    given-names: "Yuanhongde"
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+repository-code: "https://github.com/zianyan233/weihrauch-index-set-separation"
+url: "https://github.com/zianyan233/weihrauch-index-set-separation/blob/main/paper/main.pdf"
+version: "1.0.0"
+date-released: 2026-12-12
+license: MIT

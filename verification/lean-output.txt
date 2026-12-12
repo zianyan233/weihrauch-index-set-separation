@@ -1,0 +1,23 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checking Foundation
+'D25131.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Modes
+'D25131.bit_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Selector
+'D25131.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.total_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Challenge
+'D25131.challenge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Injury
+'D25131.no_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Names
+'D25131.graph_from_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.direct_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Separation
+'D25131.limit_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.no_graph_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: seven modules; thirteen axiom reports; fresh local objects.

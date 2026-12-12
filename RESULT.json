@@ -1,0 +1,44 @@
+{
+  "status": "SOLVED",
+  "headline": "IndRed <_W G ∘ IndRed, ordinary computable Weihrauch reducibility",
+  "source": "https://doi.org/10.4230/DagRep.15.3.125",
+  "scope": "Daniel Mourad, §4.5, p. 143, second question only; discrete integer inputs, characteristic graphs and their program indices.",
+  "theorems": [
+    "D25131.selector",
+    "D25131.total_J",
+    "D25131.no_direct",
+    "D25131.graph_from_index",
+    "D25131.limit_transfer",
+    "D25131.no_graph_index",
+    "D25131.strict"
+  ],
+  "lean_files": [
+    "lean/Foundation.lean",
+    "lean/Modes.lean",
+    "lean/Selector.lean",
+    "lean/Challenge.lean",
+    "lean/Injury.lean",
+    "lean/Names.lean",
+    "lean/Separation.lean"
+  ],
+  "lean_version": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_scope": "The finite-prefix formulation WRed is formalized. The two-way Type-2 equivalence and alternative enumeration convention are in paper §4.",
+  "verify_cmd": "python3 verification/check.py && (cd lean && lake exe cache get Mathlib.Computability.PartrecCode Mathlib.Computability.Primrec.List && lake build) && bash verification/lean.sh",
+  "verification": {
+    "lean_exit": 0,
+    "lake_build_exit": 0,
+    "python_exit": 0,
+    "axiom_reports": 13,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "finite_regression_cases": [
+      6144,
+      46656,
+      13824
+    ]
+  }
+}
