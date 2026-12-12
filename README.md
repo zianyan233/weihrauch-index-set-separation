@@ -1,5 +1,7 @@
 # Graphs versus Indices of One-One Reductions
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25122960.svg)](https://doi.org/10.5281/zenodo.25122960)
+
 **[Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481)** · Research note · 12 December 2026
 
 [Paper (PDF)](paper/main.pdf) · [TeX](paper/main.tex) · [Main theorem](lean/Separation.lean) · [Verification output](verification/lean-output.txt)
