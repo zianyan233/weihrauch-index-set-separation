@@ -8,6 +8,6 @@ authors:
     orcid: "https://orcid.org/0009-0002-0915-1481"
 repository-code: "https://github.com/zianyan233/weihrauch-index-set-separation"
 url: "https://github.com/zianyan233/weihrauch-index-set-separation/blob/main/paper/main.pdf"
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-12
 license: MIT

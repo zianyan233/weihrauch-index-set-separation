@@ -20,4 +20,19 @@ Checking Separation
 'D25131.limit_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D25131.no_graph_index' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D25131.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS: seven modules; thirteen axiom reports; fresh local objects.
+Checking Productive
+'D25131.padding_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.trigger_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.singleton_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MatchingReader
+'D25131.matching_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.matching_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.matching_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProductiveEquivalence
+'D25131.sharp_from_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.reverse_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.reduction_from_loose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.productive_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.productive_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D25131.total_IndProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: ten modules; twenty-five axiom reports; fresh local objects.

@@ -38,50 +38,82 @@ Computability theory\hfil\thepage}}\let\@evenfoot\@oddfoot}
 \begin{document}
 \fontsize{11pt}{13.8pt}\selectfont
 \thispagestyle{plain}
-{\small\color{accent}\bfseries RESEARCH NOTE\hfill 12 December 2026}\par
+{\small\color{accent}\bfseries RESEARCH NOTE \enspace / \enspace VERSION 1.1.0 \hfill 12 December 2026}\par
 \vspace{5pt}
 {\huge\color{ink}\bfseries Graphs versus Indices of\\[4pt]One-One Reductions}\par
 \vspace{4pt}
 {\large Yuanhongde Wang}\quad
 \href{https://orcid.org/0009-0002-0915-1481}{\small ORCID 0009-0002-0915-1481}\par
 \vspace{4pt}{\color{accent}\hrule}\vspace{7pt}
-\lead{Abstract.} Given an index for a partial computable function, consider the task of producing a one-one reduction from the complement of the halting set to its index set. We prove that returning the graph of such a reduction is strictly easier, in ordinary Weihrauch degree, than returning a program for the graph. The graph task admits a uniform pointwise limit approximation whose individual answers are computable. No uniform limit procedure can choose the programs. The obstruction is a recursion-theorem construction that keeps only finite commitments when the proposed program changes.
-\sct{1}{The comparison}
-Fix an acceptable numbering \((\ph_n)_{n\in\N}\) of unary partial computable functions, with effective parameterization and padding. Put
+\lead{Abstract.} For an index set of a partial computable function, producing the graph of a productive function and producing the graph of a one-one reduction from the complement of the halting set are strongly Weihrauch equivalent. Neither graph conversion requires finding a program for the other graph: a match at one carefully chosen argument suffices. Producing a program for the reduction is strictly harder even under ordinary Weihrauch reducibility. A graph can be chosen by pointwise limits; no uniform limit procedure chooses the programs.
+
+\sct{1}{The two comparisons}
+Fix an acceptable numbering \((\ph_n)_{n\in\N}\) with effective parameterization and injective padding. Put
 \[
-  K=\{e:\ph_e(e)\dn\},\qquad \Ind_n=\{j:\ph_j=\ph_n\}.
+ W_e=\operatorname{dom}(\ph_e),\qquad K=\{e:e\in W_e\},\qquad
+ \Ind_n=\{a:\ph_a=\ph_n\}.
 \]
-Equality includes agreement on the domain. A solution at \(n\) is a total computable injection \(f:\N\to\N\) satisfying
+Equality includes the domains. All natural numbers are inputs, including indices of functions with empty or finite domain. Use a computable pairing with computable inverse and write \(p_f(\pa{x}{y})=\mathbf{1}[f(x)=y]\). At input \(n\):
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \(R=\Red\) returns \(p_f\) for a total computable injection \(f\) satisfying
 \begin{equation}
-  \ph_{f(e)}=\ph_n\quad\Longleftrightarrow\quad e\notin K
-  \qquad(e\in\N).
-  \label{eq:red}
+   f(e)\in\Ind_n\quad\Longleftrightarrow\quad e\notin K.
+   \label{eq:red}
 \end{equation}
-For a computable pairing function with computable inverse, write
-\(p_f(\pa{e}{y})=\mathbf{1}[f(e)=y]\). Define the two multivalued problems
+\item \(P=\Prod\) returns \(p_u\) for a total computable productive function \(u\), i.e.,
 \[
- R(n)=\{p_f:f\text{ is a solution at }n\},
- \qquad J(n)=\{h:\exists p\in R(n)\ \ph_h=p\}.
+      W_e\subseteq\Ind_n\quad\Longrightarrow\quad u(e)\in\Ind_n\mathbin{\backslash} W_e.
 \]
-Thus \(R=\Red\) and \(J=G\circ\Red\), with \(G\) the operation of giving an index for a computable set, in characteristic-function form. This is ordinary composition, not the compositional product of degrees. For background on the operation of producing indices, see \cite{godel}. Inputs range over \emph{all} indices, including those of partial functions with empty or finite domain.
+\item \(J=G\circ R\) returns some integer \(h\) with \(\ph_h\in R(n)\). This is ordinary composition with the index operation \(G\) \cite{godel}, not a compositional product.
+\end{itemize}
+Mourad's wording in \cite[\S4.5, p.~143]{report} is “graph of a productive set.” We read this as the graph of a \emph{productive function} witnessing Myhill productivity, using the total convention of \cite[Def.~5.1]{productive}. A productive set itself cannot be computable: if it equals \(W_e\), no fresh element is possible. The report applies \(G\) to computable graphs. Section 2 also covers partial productive functions with computable graphs.
 
-\lead{Theorem.} For ordinary computable Weihrauch reducibility,
+\lead{Theorem.} Under these conventions the answers to Mourad's two questions are yes and no, respectively:
 \[
-   \boxed{\displaystyle \Red <_{\mathrm W} G\circ\Red.}
+  \boxed{\displaystyle \Prod \equiv_{\mathrm{sW}}\Red <_{\mathrm W} G\circ\Red.}
 \]
-In particular, the answer to Daniel Mourad's second question in \cite[\S4.5, p.~143]{report} is negative. The first comparison, with \(\Prod\), is not addressed here.
-
-The reduction \(R\lW J\) uses the original input and evaluates the returned code at each graph coordinate. The issue is why \emph{no} preprocessing of \(n\) allows the converse, even though every valid graph is computable. We separate the tasks using the different kinds of convergence available for their answers.
+The graph conversions use identity preprocessing and ignore \(n\) in postprocessing. The separation permits the postprocessor to use \(n\) and arbitrary computable preprocessing.
 \newpage
 
-\sct{2}{A graph in the limit}
+\sct{2}{Local matches instead of program indices}
+Fix a computable injection \(D:\N^2\to\N\) with \(\ph_{D(x,y)}=\ph_y\). In the two searches below, dovetail the candidates in a fixed order, taking the first successful finite test. No oracle for program equality is used.
+
+\lead{From a reduction to a productive function.}
+Given the graph of \(f\) as in \eqref{eq:red}, compute \(u(e)\) as follows. Uniformly compile an index \(z=Z(e,h)\) for a program which, on argument \(a\), first computes \(y=\ph_h(a)\), then runs \(\ph_e(D(e,y))\). Its diagonal computation gives
+\[
+ Z(e,h)\in K\quad\Longleftrightarrow\quad
+ \exists y\ [\,\ph_h(Z(e,h))=y\ \land\ D(e,y)\in W_e\,].
+\]
+Find any \(h,y\) with \(\ph_h(Z(e,h))=y\) and \(p_f(\pa{Z(e,h)}{y})=1\). Such a match exists: an index computing \(f\) would work. We need not find that particular index. Return \(u(e)=D(e,y)\). By uniqueness of the matched value, with \(z=Z(e,h)\),
+\[
+ u(e)\in\Ind_n \ \Longleftrightarrow\ f(z)\in\Ind_n
+ \ \Longleftrightarrow\ z\notin K
+ \ \Longleftrightarrow\ u(e)\notin W_e.
+\]
+This unconditional equivalence implies productivity: if \(W_e\subseteq\Ind_n\), membership of \(u(e)\) in \(W_e\) would contradict it. The padding makes \(u\) injective.
+
+\lead{From a productive function to a reduction.}
+The report already states this direction for ordinary Weihrauch reducibility. Here the input may even be the computable characteristic graph of a partial single-valued \(u\), required to give the stated witness whenever \(W_e\subseteq\Ind_n\). Compile \(E(x,h)\) with
+\[
+  b\in W_{E(x,h)}
+       \quad\Longleftrightarrow\quad x\in K\ \land\ \ph_h(\pa h x)=b.
+\]
+Search for \(h,y\) with \(\ph_h(\pa h x)=y\) and \(p_u(\pa{E(x,h)}{y})=1\). To see termination, choose in the argument only an index \(h\) for the partial map \(\pa a b\mapsto u(E(b,a))\). If \(\ph_h(\pa h x)\) diverged, \(W_{E(x,h)}\) would be empty, forcing \(u(E(x,h))\) to be defined. Hence a match exists.
+
+For any match, if \(x\notin K\) the enumerated set is empty and \(y\in\Ind_n\). If \(x\in K\) the set is \(\{y\}\); membership \(y\in\Ind_n\) would require \(u(E(x,h))\ne y\), a contradiction. Thus \(f(x)=D(x,y)\) is a one-one reduction.
+
+\lead{Uniformity.} Each answer graph is computable because the supplied characteristic graph is computable. A deterministic dovetailing order fixes one value per row, independently of the requested output bit. In the formal reader a test at stage \(s\) uses only coordinates below \(s\), with redundant padding so every finite match can be tested. Hence longer prefixes preserve the first success. Neither direction reads \(n\). This proves the strong equivalence, and covers the convention requiring an injective productive function as well. \qend
+\newpage
+
+\sct{3}{A graph in the limit}
 A uniform limit selector for \(R\) is a total computable \(B(n,t,i)\) such that for every \(n\) some \(p\in R(n)\) satisfies
 \(\forall i\,\exists T\,\forall t\ge T\ B(n,t,i)=p(i)\).
 For \(J\) we would require a total computable \(A(n,t)\) eventually constant at some \(h\in J(n)\), for every \(n\). In both definitions neither the limit nor the stabilization time is supplied.
 
 Write \(U_t(c,x)\) for a monotone bounded evaluator, undefined when \(x\ge t\), and with union \(\ph_c(x)\) over \(t\). Such a bound can be imposed by suppressing inputs \(x\ge t\) in an ordinary stage simulation. Let \(H_t(e)\) mean \(U_t(e,e)\dn\).
 
-\lead{Lemma 1.} \(R\) has a uniform limit selector. In particular both \(R\) and \(J\) are total problems.
+\lead{Lemma 1.} \(R\) has a uniform limit selector. Hence all three problems are total by Section 2.
 
 \lead{Proof.} We need a way to change \(\ph_n\) once \(e\) halts, even if that halt is observed only after all the defined inputs of \(\ph_n\). For this purpose use one bit:
 \[
@@ -112,7 +144,7 @@ Take \(f_n(e)=C(n,e,b(n,e))\). This is computable for fixed \(n\) and injective.
 Use \(C(n,e,b_t(n,e))\) in place of \(f_n(e)\) to form a provisional graph at stage \(t\). Each coordinate stabilizes to the corresponding bit of \(p_{f_n}\). The latter graph is computable, so some program for it exists. \qend
 \newpage
 
-\sct{3}{Why a limiting program cannot be chosen}
+\sct{4}{Why a limiting program cannot be chosen}
 An index for \(p_f\) can be compiled into an index for \(f\): on input \(e\), search row \(e\) for its unique one. The compiler is a total syntactic transformation of \emph{all} integers; the generated program need only work for a valid graph index. A limit selector for \(J\) would therefore give a computable sequence of guesses for an index of a solution \(f\) itself.
 
 \lead{Lemma 2.} No total computable \(A(n,t)\) stabilizes, for every \(n\), to an index of a solution at \(n\).
@@ -148,7 +180,7 @@ The base is frozen while a guess persists. When the guess changes, the next base
 Choose \(T\) after which \(h_t=h\) is correct. Then \(P_t=P_T=P\subseteq\ph_n\) for \(t\ge T\). Put \(e=E(P,h)\) and \(g=\ph_h(e)\), which exists by totality of the final solution. If \(e\notin K\), \eqref{eq:red} gives \(\ph_g=\ph_n\), so \eqref{eq:test} forces \(e\in K\). Consequently \(e\in K\). By the test, from some stage on \(S_t=(t,g)\). Earlier commitments are included by monotonicity, so the entire union is exactly \(\ph_g\). Thus \(\ph_n=\ph_g\) although \(e\in K\), contradicting \eqref{eq:red}. \qend
 \newpage
 
-\sct{4}{The ordinary Weihrauch reduction}
+\sct{5}{The ordinary Weihrauch reduction}
 Use identity names for Baire space \(\B\), with the subspace representation on bit sequences. A name \(q\) for a natural number denotes \(q(0)\). On total problems with integer inputs, the following finite-reader definition gives ordinary computable Weihrauch reducibility. The preprocessor is a total computable \(k:\N\to\N\). The postprocessor is a total computable reader
 \[
  r(n,i,\sigma)\in\N\cup\{\bot\}\qquad(\sigma\in\N^{<\N}).
@@ -159,15 +191,16 @@ For every \(n\) and every valid answer name \(p\) to \(k(n)\), there must exist 
 Fix a canonical name of \(n\) and decode the integer from the preprocessed name. This defines \(k(n)\), since every integer is in the domain. At this particular preprocessed name a realizer of the oracle problem can be assigned any valid answer name, regardless of its values elsewhere. Thus the ordinary postprocessor works on every such \(p\). Simulate it for \(|\sigma|\) steps with the canonical input and oracle prefix \(\sigma\), returning \(\bot\) if coordinate \(i\) is not produced in time or a query goes beyond the prefix before it is produced. Any success agrees with the true computation; some prefix suffices by finite time and use. Conversely, preprocess to the canonical name of \(k(n)\); for each output coordinate try successively longer prefixes and use the first success. This postprocessor need not terminate on invalid oracle names.
 
 \lead{Conclusion of the proof.}
-Suppose \(J\lW R\), with such \(k,r\). At stage \(t\), on the provisional name \(B(k(n),t,\cdot)\) from Lemma 1, try prefix lengths \(0,\ldots,t-1\) in order for coordinate zero. Return the first success, or zero if none. On the limiting name some length \(j\) succeeds. Once \(t>j\) and the first \(j\) digits have stabilized, every length through \(j\) is evaluated exactly as on the true name. The first success must then give the correct integer. This yields a limit selector for \(J\), contradicting Lemma 2 via the compiler at the start of Section 3. No consistency on invalid provisional names was assumed. \qend
+Execution of a returned index gives \(R\lW J\). Suppose \(J\lW R\), with such \(k,r\). At stage \(t\), on the provisional name \(B(k(n),t,\cdot)\) from Lemma 1, try prefix lengths \(0,\ldots,t-1\) in order for coordinate zero. Return the first success, or zero if none. On the limiting name some length \(j\) succeeds. Once \(t>j\) and the first \(j\) digits have stabilized, every length through \(j\) is evaluated exactly as on the true name. The first success must then give the correct integer. This yields a limit selector for \(J\), contradicting Lemma 2 via the compiler in Section 4. Invalid guesses need not be consistent. \qend
 
 \lead{Conventions and verification.}
-An enumeration of the graph of a total function also determines its characteristic sequence uniformly: wait for the unique pair in the requested row. Conversely enumerate all positive bits. The corresponding program indices are interconvertible by syntactic compilers, using dovetailing for a c.e.\ domain index. For the characteristic-function convention, the accompanying Lean 4.33.1 proof \texttt{D25131.strict} uses Mathlib's partial-recursive codes and the finite reader above. The oracle-machine equivalence and the variant conventions are explained here, not separately formalized. AI tools assisted the analysis, writing and formalization.
+An enumeration of the graph of a total function also determines its characteristic sequence uniformly: wait for the unique pair in the requested row. Conversely enumerate all positive bits. The corresponding program indices are interconvertible by syntactic compilers, using dovetailing for a c.e.\ domain index. For characteristic graphs, Lean 4.33.1 checks the finite readers and both results (\texttt{D25131.productive\_blind} and \texttt{D25131.strict}). The oracle-machine translation and alternative graph names are discussed here, not separately mechanized. The partial extension in Section 2 does not cover arbitrary enumeration names or noncomputable characteristic graphs. AI tools assisted the analysis, writing and formalization.
 
 {\small
 \begin{thebibliography}{9}
 \setlength{\itemsep}{0pt}
 \bibitem{report} D. Mourad, Section 4.5, in V. Brattka, A. Marcone, A. Pauly, L. Westrick and K. Gill (eds.), \emph{Weihrauch Complexity: Structuring the Realm of Non-Computability}, Dagstuhl Reports 15(3), 125--158, 2025, p.~143. \href{https://doi.org/10.4230/DagRep.15.3.125}{doi:10.4230/DagRep.15.3.125}.
 \bibitem{godel} V. Brattka, \emph{On the Complexity of Computing Gödel Numbers}, 2023. \href{https://arxiv.org/abs/2302.04213}{arXiv:2302.04213}.
+\bibitem{productive} J. Gallier and J. Quaintance, \emph{Introduction to the Theory of Computation}, 2020, \href{https://www.cis.upenn.edu/~cis2620/notes/tcbook-u-comp.pdf\#page=137}{Def.~5.1 and remark, pp.~136--137}.
 \end{thebibliography}}
 \end{document}

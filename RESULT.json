@@ -1,9 +1,15 @@
 {
   "status": "SOLVED",
-  "headline": "IndRed <_W G ∘ IndRed, ordinary computable Weihrauch reducibility",
+  "headline": "IndProd ≡_sW IndRed <_W G ∘ IndRed under the productive-function convention",
   "source": "https://doi.org/10.4230/DagRep.15.3.125",
-  "scope": "Daniel Mourad, §4.5, p. 143, second question only; discrete integer inputs, characteristic graphs and their program indices.",
+  "scope": "Daniel Mourad, §4.5, p. 143, both questions. Discrete integer inputs, characteristic graphs and their program indices. The report's 'graph of a productive set' is read as the graph of a productive function. The main statement uses total computable witnesses. The argument covers injective witnesses and partial single-valued witnesses with computable characteristic graphs; no extension to arbitrary enumeration names of partial graphs is asserted.",
   "theorems": [
+    "D25131.sharp_from_reduction",
+    "D25131.reverse_match",
+    "D25131.reduction_from_loose",
+    "D25131.productive_blind",
+    "D25131.productive_equivalence",
+    "D25131.total_IndProd",
     "D25131.selector",
     "D25131.total_J",
     "D25131.no_direct",
@@ -19,17 +25,20 @@
     "lean/Challenge.lean",
     "lean/Injury.lean",
     "lean/Names.lean",
-    "lean/Separation.lean"
+    "lean/Separation.lean",
+    "lean/Productive.lean",
+    "lean/MatchingReader.lean",
+    "lean/ProductiveEquivalence.lean"
   ],
   "lean_version": "4.33.1",
   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
-  "formal_scope": "The finite-prefix formulation WRed is formalized. The two-way Type-2 equivalence and alternative enumeration convention are in paper §4.",
-  "verify_cmd": "python3 verification/check.py && (cd lean && lake exe cache get Mathlib.Computability.PartrecCode Mathlib.Computability.Primrec.List && lake build) && bash verification/lean.sh",
+  "formal_scope": "Lean formalizes finite-prefix readers (WRed). Blind uses identity preprocessing and a postprocessor independent of the original input. Paper §5 explains the translation to Type-2 oracle machines and the enumeration convention for total functions; these translations are not separately mechanized.",
+  "verify_cmd": "sha256sum -c SHA256SUMS && python3 verification/local_matches.py && python3 verification/check.py && (cd lean && lake exe cache get Mathlib.Computability.PartrecCode Mathlib.Computability.Primrec.List && lake build) && bash verification/lean.sh",
   "verification": {
     "lean_exit": 0,
     "lake_build_exit": 0,
     "python_exit": 0,
-    "axiom_reports": 13,
+    "axiom_reports": 25,
     "axioms": [
       "propext",
       "Classical.choice",
@@ -39,6 +48,22 @@
       6144,
       46656,
       13824
-    ]
+    ],
+    "local_matches": {
+      "python_exit": 0,
+      "reader_cases": 3375,
+      "no_match": 1331,
+      "several_matches": 592,
+      "forward_cases": 4096,
+      "forward_cases_under_subset_promise": 864,
+      "reverse_cases": 8
+    }
+  },
+  "edition": "1.1.0",
+  "prior_edition": {
+    "version": "1.0.0",
+    "doi": "10.5281/zenodo.25122960",
+    "scope": "Second question only",
+    "snapshot": "c020e5ca5085b66fd319129f9be497b203de958e"
   }
 }

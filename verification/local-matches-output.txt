@@ -1,0 +1,3 @@
+Reader cases (all, no match, several matches): (3375, 1331, 592)
+Local laws (forward, subset promise, reverse): (4096, 864, 8)
+PASS: finite regressions; infinite theorem checked in Lean.

@@ -1,74 +1,59 @@
 # Graphs versus Indices of One-One Reductions
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25122960.svg)](https://doi.org/10.5281/zenodo.25122960)
+**[Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481)** · Research note · Version 1.1.0 · 12 December 2026
 
-**[Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481)** · Research note · 12 December 2026
+[Combined paper (PDF)](paper/main.pdf) · [TeX](paper/main.tex) · [First comparison](lean/ProductiveEquivalence.lean) · [Second comparison](lean/Separation.lean) · [Lean output](verification/lean-output.txt)
 
-[Paper (PDF)](paper/main.pdf) · [TeX](paper/main.tex) · [Main theorem](lean/Separation.lean) · [Verification output](verification/lean-output.txt)
+## Two graph conversions and a separation
 
-## Result
-
-Given a program for a partial computable function, is producing the graph of
-a one-one reduction to its index set as hard as producing a program for that
-graph? **No.** In ordinary computable Weihrauch degree,
+This note answers the two questions in [Daniel Mourad’s contribution to Dagstuhl Seminar 25131, §4.5, printed p. 143](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume15/issue03/25131/DagRep.15.3.125/DagRep.15.3.125.pdf#page=19) under the productive-function convention below.
 
 $$
-\mathsf{IndRed} <_{\mathrm W} G \circ \mathsf{IndRed}.
+\mathsf{IndProd}\equiv_{\mathrm{sW}}\mathsf{IndRed}
+<_{\mathrm W} G\circ\mathsf{IndRed}.
 $$
 
-This answers the **second** question in [Daniel Mourad's contribution to
-Dagstuhl Seminar 25131, §4.5, printed p. 143](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume15/issue03/25131/DagRep.15.3.125/DagRep.15.3.125.pdf#page=19).
-It does not settle the comparison with IndProd.
+* **First question: yes.** The two graphs are strongly Weihrauch equivalent. In both directions the input program is passed through unchanged, and the output conversion uses only the answer graph. The report already states the ordinary reduction from IndRed to IndProd.
+* **Second question: no.** A program for the reduction graph is strictly harder to obtain than the graph itself, even for ordinary computable Weihrauch reducibility. This is the theorem of the first edition, retained unchanged.
 
-For every natural number $n$, the graph task asks for the characteristic
-sequence of the graph of a total computable injection $f$ satisfying
+### Definitions
 
-$$
-\varphi_{f(e)} = \varphi_n \quad\Longleftrightarrow\quad
-e \notin K,\qquad K=\{e:\varphi_e(e)\text{ halts}\}.
-$$
+Write $W_e=\operatorname{dom}(\varphi_e)$, $K=\{e:e\in W_e\}$, and $I_n=\{j:\varphi_j=\varphi_n\}$, with equality including domains. For input $n$:
 
-Equality is equality of partial functions, including their domains. The
-index task asks for a program computing any such characteristic sequence.
-The composition is ordinary composition, not the compositional product.
+* **IndRed** returns the characteristic graph of a total computable injection $f$ with $f(e)\in I_n$ exactly when $e\notin K$.
+* **IndProd** returns the characteristic graph of a total computable function $u$ with $u(e)\in I_n\setminus W_e$ whenever $W_e\subseteq I_n$.
+* **$G\circ\mathsf{IndRed}$** returns a program index for such a reduction graph. This is ordinary composition.
 
-**Why the distinction matters.** A single algorithm can approximate the
-answer graphs bit by bit. Every limiting graph in the construction is
-computable, even for an input program whose domain is finite. But no
-single algorithm can change its mind finitely often on each input and
-end with a correct program index. The diagonal argument preserves the
-finite graph already committed whenever its opponent changes guesses.
+The report says “graph of a productive set.” We interpret that phrase as the graph of a **productive function**, the witness of productivity in Myhill’s theorem. The total convention is [Gallier–Quaintance, Definition 5.1](https://www.cis.upenn.edu/~cis2620/notes/tcbook-u-comp.pdf#page=137). A productive set itself is not computable, whereas the report applies $G$ to computable sets. The proof works also if the productive function must be injective, or may be partial with **computable characteristic graph**. It does not identify an arbitrary enumeration of a partial graph with its characteristic function.
 
-## What is verified
+### Why a graph is enough
 
-The Lean theorem `D25131.strict` uses Mathlib's concrete partial-recursive
-programs. Its reduction predicate `WRed` is the finite-prefix reader form
-for total problems on integer inputs. Integer names are read at coordinate
-zero; Baire names use the identity representation. Section 4 of the paper
-gives the two directions between this definition and ordinary Type-2
-oracle machines. That correspondence and the alternative graph-enumeration
-conventions are mathematical arguments in the paper, not separately
-mechanized translations.
+Given $f$ and a row $e$, let $D(e,y)$ be injective padding preserving the program at $y$. Compile $z=Z(e,h)$ so that $z$ halts on itself exactly when $\varphi_h(z)$ produces a value $y$ with $D(e,y)\in W_e$. Dovetail all candidates until one satisfies $\varphi_h(z)=f(z)=y$. A program for $f$ exists, so a match must occur. The matching program need not agree with $f$ anywhere else. Return $u(e)=D(e,y)$. Then $u(e)\in I_n$ exactly when $u(e)\notin W_e$, a stronger property than required.
 
-| Module | Role |
+The index separation uses a different idea: the answer graphs admit a uniform pointwise limit selector, but a finite-injury construction rules out any uniform limit selector of indices.
+
+### What is checked
+
+| Lean module | Role |
 | --- | --- |
-| [Foundation](lean/Foundation.lean) | Partial computations, coding, fixed point, precise tasks |
-| [Modes](lean/Modes.lean) | Uniform bit approximations; nonuniform computability of each row |
-| [Selector](lean/Selector.lean) | Graph selector and totality of both tasks |
-| [Challenge](lean/Challenge.lean) | Decidable finite extension tests and their diagonal challenge |
-| [Injury](lean/Injury.lean) | Monotone commitments across restarts; no limit selector of function indices |
-| [Names](lean/Names.lean) | Finite readers, execution, compilation from graph to function indices |
-| [Separation](lean/Separation.lean) | Transfer of limit selectors and the strict comparison |
+| [Productive](lean/Productive.lean) | Graph conventions, injective padding, trigger and singleton programs |
+| [MatchingReader](lean/MatchingReader.lean) | Total finite-prefix tests, bounded use, computability and stability of each output row |
+| [ProductiveEquivalence](lean/ProductiveEquivalence.lean) | Both input-blind graph conversions and ordinary equivalence |
+| [Foundation](lean/Foundation.lean), [Names](lean/Names.lean) | Partial-recursive programs, discrete names and finite readers |
+| [Modes](lean/Modes.lean), [Selector](lean/Selector.lean) | Pointwise approximations with computable limiting graphs |
+| [Challenge](lean/Challenge.lean), [Injury](lean/Injury.lean) | Diagonal test and monotone commitments across changes of guess |
+| [Separation](lean/Separation.lean) | Limit-selector transfer and strict separation |
 
-## Reproduce
+The Lean statements use characteristic graphs. Paper §5 explains the translation to ordinary Type-2 oracle machines and the alternative enumeration convention for total functions. Those translations are not independently mechanized.
 
-Use Python 3, Git, Bash and Lean via elan. The toolchain is Lean 4.33.1;
-the checked-in Lake manifest pins Mathlib to
-`0df444a360eaa60ab8c11dca51a86af692955474`.
+### Reproduce
+
+Use Python 3, Git, Bash, and Lean via elan. Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` are pinned.
 
 ```sh
 sha256sum -c SHA256SUMS
 python3 verification/check.py
+python3 verification/local_matches.py
 cd lean
 lake exe cache get Mathlib.Computability.PartrecCode Mathlib.Computability.Primrec.List
 lake build
@@ -76,16 +61,12 @@ cd ..
 bash verification/lean.sh
 ```
 
-The final script compiles all seven local files into a new object directory
-with warnings treated as errors. It checks thirteen axiom reports, including
-the final theorem, against `[propext, Classical.choice, Quot.sound]`.
-The [Python tests](verification/check.py) independently exercise finite
-cases of delayed halting, changing commitments and inconsistent provisional
-prefixes. They are regression tests, not a substitute for the infinite
-computability proofs. [Expected Python output](verification/python-output.txt).
+The last script builds all ten local modules into a fresh directory, treats warnings as errors, and checks 25 axiom reports against the three standard axioms. The [original checks](verification/check.py) and [local-match checks](verification/local_matches.py) are exact finite regression tests, not substitutes for the proofs. The paper builds with Tectonic and Latin Modern fonts.
 
-Build the PDF with `tectonic paper/main.tex` using a normal LaTeX bundle
-and Latin Modern fonts. The note and code are distributed under the
-[MIT license](LICENSE). AI tools assisted the research, writing and
-formalization. See [CITATION.cff](CITATION.cff) for citation metadata.
+### Earlier edition
 
+**Version 1.0.0 only:** [Zenodo DOI 10.5281/zenodo.25122960](https://doi.org/10.5281/zenodo.25122960) · [Original PDF](paper/v1.0.0/main.pdf) · [Original TeX](paper/v1.0.0/main.tex) · [Original repository snapshot](https://github.com/zianyan233/weihrauch-index-set-separation/tree/c020e5ca5085b66fd319129f9be497b203de958e)
+
+That archive covers the second question, not the new first-question proof. Version 1.1.0 adds three Lean files and a combined paper. The original seven Lean files are byte-identical.
+
+The note and code are distributed under the [MIT license](LICENSE). AI tools assisted the analysis, writing, and formalization. See [CITATION.cff](CITATION.cff).

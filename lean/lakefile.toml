@@ -1,5 +1,5 @@
 name = "weihrauch_index_set_separation"
-version = "1.0.0"
+version = "1.1.0"
 defaultTargets = ["IndexSeparation"]
 
 [[require]]
@@ -9,5 +9,5 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "IndexSeparation"
-roots = ["Foundation", "Modes", "Selector", "Challenge", "Injury", "Names", "Separation"]
+roots = ["Foundation", "Modes", "Selector", "Challenge", "Injury", "Names", "Separation", "Productive", "MatchingReader", "ProductiveEquivalence"]
 leanOptions = {warningAsError = true}
